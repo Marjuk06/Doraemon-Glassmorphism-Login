@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doraemon Glassmorphism Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="eye-socket" id="left-socket">
+      <div class="pupil"></div>
+    </div>
+    <div class="eye-socket" id="right-socket">
+      <div class="pupil"></div>
+    </div>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="glass-card">
+      <h2>Welcome Back</h2>
+      <div class="input-group">
+        <input type="text" placeholder="Username" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder="Password">
+      </div>
+      <button>Explore Gadgets</button>
+    </div>
+  </div>
+
+  <script>
+    const pupils = document.querySelectorAll('.pupil');
+
+    document.addEventListener('mousemove', (e) => {
+      pupils.forEach(pupil => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + rect.height / 2;
+
+        const angle = Math.atan2(e.clientX - eyeCenterX, e.clientY - eyeCenterY);
+        const distance = 25; // Slightly tighter tracking for better UI focus
+        const x = Math.sin(angle) * distance;
+        const y = Math.cos(angle) * distance;
+
+        pupil.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+  </script>
+
+</body>
+
+</html>

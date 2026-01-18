@@ -1,0 +1,172 @@
+:root {
+    --doraemon-blue: #089bc8;
+    --doraemon-dark: #1a4b95;
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.25);
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    background-color: #000;
+}
+
+/* Full screen Doraemon Background */
+.container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('doraemon.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+/* Eye Sockets */
+.eye-socket {
+    position: absolute;
+    width: 20vw;
+    height: 25vh;
+    top: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+#left-socket {
+    left: 28%;
+}
+
+#right-socket {
+    left: 51%;
+}
+
+.pupil {
+    width: 5vw;
+    height: 14vh;
+    min-width: 20px;
+    min-height: 30px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.1s ease-out;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.pupil::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 35%;
+    height: 35%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+/* Glassmorphism Login Panel */
+.login-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.glass-card {
+    pointer-events: auto;
+    width: 380px;
+    padding: 50px 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    color: #fff;
+}
+
+.glass-card h2 {
+    margin: 0 0 10px 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 1);
+    margin-bottom: 20px;
+}
+
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.glass-card input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.glass-card input:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--doraemon-blue);
+    box-shadow: 0 0 0 4px rgba(8, 155, 200, 0.2);
+}
+
+.glass-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--doraemon-blue);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(8, 155, 200, 0.3);
+}
+
+.glass-card button:hover {
+    background: var(--doraemon-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(8, 155, 200, 0.4);
+}
+
+.glass-card button:active {
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+
+
+
